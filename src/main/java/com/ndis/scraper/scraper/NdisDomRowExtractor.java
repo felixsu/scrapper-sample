@@ -20,6 +20,7 @@ import java.util.regex.Pattern;
 public class NdisDomRowExtractor {
 
     private static final List<String> NAME_SELECTORS = List.of(
+            ".provider__title",
             ".views-field-title .field-content",
             ".views-field-field-provider-name .field-content",
             "h2",
@@ -29,6 +30,7 @@ public class NdisDomRowExtractor {
     );
 
     private static final List<String> STATUS_HEADER_SELECTORS = List.of(
+            ".provider__status",
             ".views-field-field-action-status .field-content",
             ".views-field-nothing .field-content",
             ".action-status",
@@ -38,6 +40,7 @@ public class NdisDomRowExtractor {
     );
 
     private static final List<String> ABN_SELECTORS = List.of(
+            ".provider__abn--number",
             ".views-field-field-abn .field-content",
             ".views-field-field-provider-abn .field-content",
             ".views-field-abn .field-content",
@@ -45,7 +48,11 @@ public class NdisDomRowExtractor {
             ".abn"
     );
 
+    /** Container that is only rendered when the row actually carries an ABN. */
+    private static final String ABN_BLOCK_SELECTOR = ".provider__abn";
+
     private static final List<String> LOCATION_SELECTORS = List.of(
+            ".provider__location",
             ".views-field-field-location .field-content",
             ".views-field-field-provider-location .field-content",
             ".views-field-location .field-content",
@@ -54,6 +61,7 @@ public class NdisDomRowExtractor {
     );
 
     private static final List<String> DESCRIPTION_SELECTORS = List.of(
+            ".provider__description",
             ".views-field-body .field-content",
             ".views-field-field-action-details .field-content",
             ".views-field-field-details .field-content",
@@ -72,7 +80,7 @@ public class NdisDomRowExtractor {
             "(?im)^(?:Location\\s*:?\\s*)?(.+?\\s+(?:NSW|VIC|QLD|TAS|SA|NT|WA|ACT)\\s+\\d{4})$");
 
     public RawRowData extract(WebElement rowElement, int rowIndex, String url) {
-        String rowSelector = ".view-content .view-row:nth-of-type(" + (rowIndex + 1) + ")";
+        String rowSelector = ".view-content .views-row:nth-of-type(" + (rowIndex + 1) + ")";
         String fullRowText = safeText(rowElement);
         if (fullRowText.isBlank()) {
             throw new DomStructureChangedException(url, rowSelector, "Row element contains no visible text");
@@ -84,12 +92,14 @@ public class NdisDomRowExtractor {
         String rawLocation = findFirstNonBlank(rowElement, LOCATION_SELECTORS);
         String rawDescription = collectDescription(rowElement);
 
-        // Fallback to structured line extraction inside the same .view-row when Drupal renders
+        // Fallback to structured line extraction inside the same .views-row when Drupal renders
         // grouped fields under generic wrappers (e.g. accordion cards or rewritten Twig views).
         if (rawStatusHeader == null) {
             rawStatusHeader = extractLine(fullRowText, STATUS_LINE_PATTERN);
         }
-        if (rawAbn == null) {
+        if (rawAbn == null && !rowElement.findElements(By.cssSelector(ABN_BLOCK_SELECTOR)).isEmpty()) {
+            // Only fall back to free-text matching when the row renders an ABN block at all;
+            // rows for individual workers carry no ABN and must not pick up stray digits.
             rawAbn = extractLine(fullRowText, ABN_LINE_PATTERN);
         }
         if (rawLocation == null) {
@@ -99,34 +109,29 @@ public class NdisDomRowExtractor {
         if (rawName == null) {
             throw new DomStructureChangedException(
                     url, rowSelector + " -> " + NAME_SELECTORS,
-                    "Could not locate provider/person name element inside .view-row",
+                    "Could not locate provider/person name element inside .views-row",
                     fullRowText);
         }
         if (rawStatusHeader == null) {
             throw new DomStructureChangedException(
                     url, rowSelector + " -> " + STATUS_HEADER_SELECTORS,
-                    "Could not locate status/type/date header inside .view-row",
-                    fullRowText);
-        }
-        if (rawAbn == null) {
-            throw new DomStructureChangedException(
-                    url, rowSelector + " -> " + ABN_SELECTORS,
-                    "Could not locate ABN field inside .view-row",
+                    "Could not locate status/type/date header inside .views-row",
                     fullRowText);
         }
         if (rawLocation == null) {
             throw new DomStructureChangedException(
                     url, rowSelector + " -> " + LOCATION_SELECTORS,
-                    "Could not locate location field inside .view-row",
+                    "Could not locate location field inside .views-row",
                     fullRowText);
         }
         if (rawDescription == null) {
             throw new DomStructureChangedException(
                     url, rowSelector + " -> " + DESCRIPTION_SELECTORS,
-                    "Could not locate action description/details inside .view-row",
+                    "Could not locate action description/details inside .views-row",
                     fullRowText);
         }
 
+        // A null ABN is legitimate: enforcement actions against individual workers carry none.
         return new RawRowData(rawName, rawStatusHeader, rawAbn, rawLocation, rawDescription);
     }
 

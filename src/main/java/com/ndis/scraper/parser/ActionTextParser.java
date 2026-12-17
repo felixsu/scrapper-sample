@@ -5,6 +5,8 @@ import com.ndis.scraper.model.ActionStatus;
 import com.ndis.scraper.model.ActionType;
 import com.ndis.scraper.model.AustralianState;
 import com.ndis.scraper.model.ComplianceAction;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import java.util.Arrays;
 import java.util.Comparator;
@@ -21,6 +23,8 @@ import java.util.regex.Pattern;
  * webpage text deviates from expected patterns.</p>
  */
 public final class ActionTextParser {
+
+    private static final Logger log = LoggerFactory.getLogger(ActionTextParser.class);
 
     private static final Pattern ABN_LINK_TEXT = Pattern.compile(
             "(?i)\\bAll\\s+actions\\s+for\\s+this\\s+ABN\\b");
@@ -68,7 +72,7 @@ public final class ActionTextParser {
         String name = parseName(raw.rawName(), url, rowSelector + " [name]");
         ParsedStatusHeader header = parseStatusHeader(
                 raw.rawStatusHeader(), url, rowSelector + " [status/type/dates]");
-        String abn = parseAbn(raw.rawAbn(), url, rowSelector + " [abn]");
+        String abn = parseAbnLenient(raw.rawAbn());
         ParsedLocation location = parseLocation(raw.rawLocation(), url, rowSelector + " [location]");
         String description = parseDescription(raw.rawDescription(), url, rowSelector + " [description]");
 
@@ -241,6 +245,31 @@ public final class ActionTextParser {
                     rawAbn);
         }
 
+        return compact;
+    }
+
+    /**
+     * Lenient ABN normalisation used by the row pipeline.
+     *
+     * <p>Enforcement actions against individual workers legitimately carry no ABN, and the
+     * register itself contains a handful of malformed values. Neither should abort a
+     * multi-hundred-page run, so a missing ABN becomes {@code ""} and an unparseable one is
+     * preserved verbatim and logged. Use {@link #parseAbn(String, String, String)} when a
+     * strict 11-digit ABN is a hard requirement.</p>
+     */
+    public static String parseAbnLenient(String rawAbn) {
+        if (rawAbn == null || rawAbn.isBlank()) {
+            return "";
+        }
+        String cleaned = ABN_LINK_TEXT.matcher(rawAbn).replaceAll(" ");
+        cleaned = ABN_LABEL_PREFIX.matcher(cleaned).replaceFirst("");
+        cleaned = cleaned.replaceAll("[`()\\[\\]|•·-]+", " ").trim();
+        String compact = cleaned.replaceAll("\\s+", "");
+
+        if (ABN_ELEVEN_DIGITS.matcher(compact).matches()) {
+            return compact;
+        }
+        log.warn("ABN is not 11 digits after normalisation; preserving value '{}'.", compact);
         return compact;
     }
 

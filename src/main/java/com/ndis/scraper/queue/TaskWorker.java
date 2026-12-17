@@ -4,7 +4,7 @@ import com.ndis.scraper.delivery.OutputDelivery;
 import com.ndis.scraper.exception.DomStructureChangedException;
 import com.ndis.scraper.model.ComplianceAction;
 import com.ndis.scraper.model.ScrapeTask;
-import com.ndis.scraper.scraper.NdisComplianceScraper;
+import com.ndis.scraper.scraper.ActionSource;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -14,7 +14,7 @@ import java.util.Optional;
 
 /**
  * Queue-processing worker loop that consumes {@link ScrapeTask} items, invokes
- * {@link NdisComplianceScraper}, and delivers validated JSON results via {@link OutputDelivery}.
+ * {@link ActionSource}, and delivers validated JSON results via {@link OutputDelivery}.
  *
  * <p>Never delivers partial or corrupt output if a task fails or triggers
  * {@link DomStructureChangedException}.</p>
@@ -24,12 +24,12 @@ public class TaskWorker {
     private static final Logger log = LoggerFactory.getLogger(TaskWorker.class);
 
     private final TaskQueue taskQueue;
-    private final NdisComplianceScraper scraper;
+    private final ActionSource actionSource;
     private final OutputDelivery delivery;
 
-    public TaskWorker(TaskQueue taskQueue, NdisComplianceScraper scraper, OutputDelivery delivery) {
+    public TaskWorker(TaskQueue taskQueue, ActionSource actionSource, OutputDelivery delivery) {
         this.taskQueue = taskQueue;
-        this.scraper = scraper;
+        this.actionSource = actionSource;
         this.delivery = delivery;
     }
 
@@ -53,7 +53,7 @@ public class TaskWorker {
                         task.ertype().getQueryValue(),
                         task.status().getQueryValue());
 
-                List<ComplianceAction> actions = scraper.scrape(task);
+                List<ComplianceAction> actions = actionSource.scrape(task);
                 delivery.deliver(task, actions);
                 succeeded++;
                 log.info("Completed task '{}' with {} action(s).", task.taskId(), actions.size());

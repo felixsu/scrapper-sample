@@ -6,6 +6,9 @@ import com.ndis.scraper.delivery.HttpOutputDelivery;
 import com.ndis.scraper.delivery.JsonMapperFactory;
 import com.ndis.scraper.delivery.LocalFileOutputDelivery;
 import com.ndis.scraper.delivery.OutputDelivery;
+import com.ndis.scraper.export.CsvActionSource;
+import com.ndis.scraper.export.HttpNdisCsvExportClient;
+import com.ndis.scraper.export.NdisCsvParser;
 import com.ndis.scraper.model.EnforcementTypeFilter;
 import com.ndis.scraper.model.ScrapeTask;
 import com.ndis.scraper.model.StateFilter;
@@ -14,12 +17,14 @@ import com.ndis.scraper.queue.InMemoryTaskQueue;
 import com.ndis.scraper.queue.JsonFileTaskQueue;
 import com.ndis.scraper.queue.TaskQueue;
 import com.ndis.scraper.queue.TaskWorker;
+import com.ndis.scraper.scraper.ActionSource;
 import com.ndis.scraper.scraper.NdisComplianceScraper;
 import com.ndis.scraper.scraper.WebDriverFactory;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import java.nio.file.Path;
+import java.time.Duration;
 import java.util.List;
 
 /**
@@ -48,6 +53,9 @@ public class Main {
             printUsage();
             return;
         }
+        if (Boolean.parseBoolean(System.getenv().getOrDefault("NDIS_CSV_EXPORT", "false"))) {
+            cli.csvExport = true;
+        }
 
         ScraperConfig config = ScraperConfig.fromEnvironment();
         if (cli.headless != null) {
@@ -70,14 +78,25 @@ public class Main {
         TaskQueue taskQueue = buildTaskQueue(cli, objectMapper);
         OutputDelivery delivery = buildDelivery(config, objectMapper);
 
-        try (NdisComplianceScraper scraper = new NdisComplianceScraper(config, new WebDriverFactory())) {
-            TaskWorker worker = new TaskWorker(taskQueue, scraper, delivery);
+        try (ActionSource source = buildActionSource(cli, config)) {
+            TaskWorker worker = new TaskWorker(taskQueue, source, delivery);
             TaskWorker.RunSummary summary = worker.processAll();
             if (summary.hasFailures()) {
                 log.error("Run completed with {} failed task(s).", summary.failed());
                 System.exit(1);
             }
         }
+    }
+
+    private static ActionSource buildActionSource(CliOptions cli, ScraperConfig config) {
+        if (cli.csvExport) {
+            String url = System.getenv("NDIS_CSV_URL");
+            HttpNdisCsvExportClient client = (url == null || url.isBlank())
+                    ? new HttpNdisCsvExportClient()
+                    : new HttpNdisCsvExportClient(url, Duration.ofSeconds(120));
+            return new CsvActionSource(client, new NdisCsvParser());
+        }
+        return new NdisComplianceScraper(config, new WebDriverFactory());
     }
 
     private static TaskQueue buildTaskQueue(CliOptions cli, ObjectMapper objectMapper) throws Exception {
@@ -156,10 +175,13 @@ public class Main {
                 case "--max-pages" -> cli.maxPages = Integer.parseInt(
                         requireValue(arg, value, args, ++i, eqIdx > 0));
                 case "--print-stdout" -> cli.printStdout = true;
+                // Undocumented switch: serves tasks from the bulk export instead of the browser.
+                case "--csv" -> cli.csvExport = true;
                 default -> throw new IllegalArgumentException("Unknown CLI argument: " + arg + " (use --help)");
             }
 
-            if (eqIdx > 0 && !arg.equals("-h") && !arg.equals("--help") && !arg.equals("--print-stdout")) {
+            if (eqIdx > 0 && !arg.equals("-h") && !arg.equals("--help")
+                    && !arg.equals("--print-stdout") && !arg.equals("--csv")) {
                 i--; // undo ++i since value was inline after '='
             }
         }
@@ -223,6 +245,7 @@ public class Main {
         String outputDir;
         Integer maxPages;
         boolean printStdout;
+        boolean csvExport;
 
         boolean hasAdHocTaskFlags() {
             return provProvided || stateProvided || yearProvided || ertypeProvided || statusProvided;

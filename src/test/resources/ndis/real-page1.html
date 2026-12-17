@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8">
+<title>Compliance and enforcement actions search | NDIS Quality and Safeguards Commission</title>
+</head>
+<body>
+<main>
+<div class="view view-compliance-and-enforcement-actions view-id-compliance_and_enforcement_actions view-display-id-page_1 js-view-dom-id-314f31f2fdba19636c28eda69c8d6c7bef44377fa1593a655554bea04b6af80c">
+<div class="view-header">
+<div data-drupal-views-infinite-scroll-header-wrapper=""><section class="node__content">
+<div class="paragraph--type--text">
+<p>To make an informed decision about the providers or workers you employ or work with, you can search their
+		compliance record to see if they have received any current or past compliance or enforcement actions.
+		More information about the <a class="link-success" href="/about-us/what-we-do/compliance-and-enforcement/compliance-actions">actions included in the search</a>.</p>
+<ul>
+<li>The search looks for individual, sole trader, trading names or company names.</li>
+<li>Search for a business using a single word or partial word, as this may find spelling or name variations.</li>
+<li>Search for a worker using first name or last name, not both.</li>
+<li>If you've searched different possible spellings, action types or years and don't find any results, it's likely the provider or worker hasn't received any enforcement actions.</li>
+</ul>
+<br/>
+</div>
+</section>
+<div class="container">
+<div class="row">
+<div class="paragraph--type--text">
+<p style="text-align: right;">
+<a class="icon-link link-success" href="/about-us/compliance-and-enforcement/compliance-actions/search/download-csv"><i class="far fa-file-csv"></i><span>Download all enforcement action data (CSV)</span></a>
+</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="view-filters">
+<form accept-charset="UTF-8" action="/compliance-and-enforcement-actions" class="views-exposed-form bef-exposed-form" data-drupal-selector="views-exposed-form-compliance-and-enforcement-actions-page-1" id="form-provider-register" method="get">
+<div class="container">
+<div class="row">
+<div class="col-lg-6">
+<div class="mb-3">
+<label class="form-label" for="form-provider-register__name">Name (business or person) or ABN</label>
+<!-- nosa/wcf -->
+<div class="js-form-item js-form-type-textfield form-type-textfield js-form-item-prov form-item-prov form-no-label">
+<input class="form-control form-text" data-drupal-selector="edit-prov" id="form-provider-register__name" maxlength="128" name="prov" placeholder="Enter a name or ABN" size="60" type="text" value=""/>
+</div>
+</div>
+</div>
+<div class="col-md-6 col-lg-3">
+<div class="mb-3">
+<label class="form-label" for="form-provider-register__state">State</label>
+<!-- nosa/wcf -->
+<div class="js-form-item js-form-type-select form-type-select js-form-item-state form-item-state form-no-label">
+<select class="form-select" data-drupal-selector="edit-state" id="form-provider-register__state" name="state"><option selected="selected" value="All">-- Any state --</option><option value="ACT">ACT</option><option value="NSW">NSW</option><option value="NT">NT</option><option value="QLD">QLD</option><option value="SA">SA</option><option value="TAS">TAS</option><option value="VIC">VIC</option><option value="WA">WA</option></select>
+</div>
+</div>
+</div>
+<div class="col-md-6 col-lg-3">
+<div class="mb-3">
+<label class="form-label" for="form-provider-register__year">Year</label>
+<!-- nosa/wcf -->
+<div class="js-form-item js-form-type-select form-type-select js-form-item-year form-item-year form-no-label">
+<select class="form-select" data-drupal-selector="edit-year" id="form-provider-register__year" name="year"><option selected="selected" value="All">-- Any year --</option><option value="2018">2018</option><option value="2019">2019</option><option value="2020">2020</option><option value="2021">2021</option><option value="2022">2022</option><option value="2023">2023</option><option value="2024">2024</option><option value="2025">2025</option><option value="2026">2026</option></select>
+</div>
+</div>
+</div>
+</div>
+<div class="row">
+<div class="col-md-6">
+<div class="mb-3">
+<label class="form-label" for="form-provider-register__type">Type</label>
+<!-- nosa/wcf -->
+<div class="js-form-item js-form-type-select form-type-select js-form-item-ertype form-item-ertype form-no-label">
+<select class="form-select" data-drupal-selector="edit-ertype" id="form-provider-register__type" name="ertype"><option selected="selected" value="All"> -- Any type --</option><option value="er_banning_order">Banning order</option><option value="er_compliance_notice">Compliance notice</option><option value="er_enforceable_undertaking">Enforceable undertaking</option><option value="er_refusal_to_re_register">Refusal to re-register</option><option value="er_revocation_of_registration">Revocation of registration</option><option value="er_suspension_of_registration">Suspension of registration</option></select>
+</div>
+</div>
+</div>
+<div class="col-md-6">
+<div class="mb-3">
+<label class="form-label" for="form-provider-register__status">Status</label>
+<!-- nosa/wcf -->
+<div class="js-form-item js-form-type-select form-type-select js-form-item-status form-item-status form-no-label">
+<select class="form-select" data-drupal-selector="edit-status" id="form-provider-register__status" name="status"><option selected="selected" value="All">-- Any status --</option><option value="In force">In force</option><option value="No longer in force">No longer in force</option></select>
+</div>
+</div>
+</div>
+</div>
+<div class="row justify-content-end">
+<div class="col-6 col-md-3 d-grid mb-3">
+<a class="btn btn-outline-primary btn-clear-all" data-drupal-selector="edit-clear-all" href="/compliance-and-enforcement-actions" id="form-provider-register__clear">Clear all</a>
+</div>
+<div class="col-6 col-md-3 d-grid mb-3">
+<button class="btn btn-primary btn-submit button js-form-submit form-submit" data-drupal-selector="edit-submit-compliance-and-enforcement-actions" id="edit-submit-compliance-and-enforcement-actions" name="sbmt" type="submit">Search</button>
+</div>
+</div>
+</div>
+</form>
+</div>
+<div class="view-results-summary">
+<div class="result-summary d-flex flex-wrap justify-content-between" id="cea-results" tabindex="-1"><span>Showing 1-10 of 5,522 enforcement actions</span><span>Data last updated: 17 December 2026</span></div>
+</div>
+<div class="view-content row">
+<div class="views-row">
+<article class="node node--type-er-banning-order node--view-mode-full clearfix">
+<ul id="list-provider-register-results">
+<li>
+<div class="provider__status">In force: Banning order
+			 
+												- from  5pm 21 Dec 2026
+									</div>
+<h3 class="provider__title">MTUNGWAZI, Adrian Tafara</h3>
+<h4 class="provider__location">Glen Waverley 
+		VIC 
+		3150 
+		</h4>
+<div class="provider__description">
+<p><span>On 14 December 2026, a banning order was made under section 73ZN(2)(a)(iii) of the </span><em><span>National Disability Insurance </span>Scheme Act 2013</em> permanently prohibiting Adrian Tafara<span> Mtungwazi from:</span></p><ul type="disc"><li data-list-item-id="e30f3f77edd99583f9780fa096af31f30"><span>providing, or being involved in the provision of, any supports or services to people with disability in the NDIS, whether paid or unpaid; </span></li><li data-list-item-id="e279edaad36866ceeda5b9b9494a9dfee"><span>being employed or otherwise engaged by an NDIS provider in any capacity; </span></li><li data-list-item-id="e2025d50e58475c548a400f1ba49f9cb1"><span>being a member of the key personnel of an NDIS provider within the meaning of section 11A of the NDIS Act, including as a director, officer, owner or manager, or as a person who has authority or responsibility for, or significant influence over, planning, directing or controlling its activities, whether or not formally appointed to that role; </span></li><li data-list-item-id="ef3babb98e51de19a4d01e8b0e9e48cc3"><span>directly or indirectly (including through another person acting on her behalf or holding interests on trust for her) owning, controlling, managing or financing the operations of an NDIS provider; </span></li><li data-list-item-id="e4021f39aaed407cf7ea008dc2bd051b7"><span>providing consultancy, advisory or management services to an NDIS provider or to a person applying for registration as a registered NDIS provider; and </span></li><li data-list-item-id="e64f27bc52f24e51365e8969b5d48a6e6"><span>managing or administering NDIS funding on behalf of any person. </span></li></ul><p><span>In making the banning order against Adrian Tafara Mtungwazi, the delegate formed a reasonable belief that </span>Adrian Tafara<span> Mtungwazi was not suitable to be involved in the provision of supports or services to people with disability and having particular regard to involvement in the operations of Adachi Disability Services Pty Ltd and Community and Health Care Center Pty Ltd. </span></p><p><span>This banning order is permanent and operates across all states and territories of Australia with effect from 5:00pm AEDST on 21 December 2026.</span></p>
+</div>
+<div class="provider__pdf">
+</div>
+</li>
+</ul>
+</article>
+</div>
+<div class="views-row">
+<article class="node node--type-er-banning-order node--view-mode-full clearfix">
+<ul id="list-provider-register-results">
+<li>
+<div class="provider__status">In force: Banning order
+			 
+												- from  5pm 21 Dec 2026
+									</div>
+<h3 class="provider__title">MTUNGWAZI, Chiedza</h3>
+<h4 class="provider__location">Glen Waverley 
+		VIC 
+		3150 
+		</h4>
+<div class="provider__description">
+<p>On 14 December 2026, a banning order was made under section 73ZN(2)(a)(iii) of the <em>National Disability Insurance Scheme Act 2013</em> permanently prohibiting <span>Chiedza Mtungwazi from:</span></p><ul type="disc"><li data-list-item-id="e9650d98fe973a0c0f5a36ddd5ee87867"><span>providing, or being involved in the provision of, any supports or services to people with disability in the NDIS, whether paid or unpaid; </span></li><li data-list-item-id="e460a4a84b2495648b55c5b5d8cde0d01"><span>being employed or otherwise engaged by an NDIS provider in any capacity; </span></li><li data-list-item-id="e9f3dbf311b1215ff4fb5304a6e1c77a2"><span>being a member of the key personnel of an NDIS provider within the meaning of section 11A of the NDIS Act, including as a director, officer, owner or manager, or as a person who has authority or responsibility for, or significant influence over, planning, directing or controlling its activities, whether or not formally appointed to that role; </span></li><li data-list-item-id="ed9511301006e7962279afaf3d01806f9"><span>directly or indirectly (including through another person acting on her behalf or holding interests on trust for her) owning, controlling, managing or financing the operations of an NDIS provider; </span></li><li data-list-item-id="eded5827d5a4a268b733a0704d929ec5f"><span>providing consultancy, advisory or management services to an NDIS provider or to a person applying for registration as a registered NDIS provider; and </span></li><li data-list-item-id="e961beb52ac942c85409dcd85881fbee5"><span>managing or administering NDIS funding on behalf of any person. </span></li></ul><p><span>In making the banning order against Chiedza Mtungwazi, the delegate formed a reasonable belief that Chiedza Mtungwazi was not suitable to be involved in the provision of supports or services to people with disability and having particular regard to involvement in  the operations of Adachi Disability Services Pty Ltd and Community and Health Care Center Pty Ltd. </span></p><p><span>This banning order is permanent and operates across all states and territories of Australia with effect from 5:00pm AEDST on 21 December 2026.</span></p>
+</div>
+<div class="provider__pdf">
+</div>
+</li>
+</ul>
+</article>
+</div>
+<div class="views-row">
+<article class="node node--type-er-revocation-of-registration node--view-mode-full clearfix">
+<ul id="list-provider-register-results">
+<li>
+<div class="provider__status">In force: Revocation of registration of registered NDIS provider  
+														- from  5pm 18 Dec 2026
+									</div>
+<h3 class="provider__title">Azicare Pty Ltd</h3>
+<div class="provider__abn">
+<h4 class="provider__abn--number">95679430650</h4>
+<a class="provider__abn--link" href="/about-us/compliance-and-enforcement/compliance-actions/search?prov=95679430650&amp;state=All&amp;year=All"><span class="text-label">All actions for this ABN</span></a>
+</div>
+<h4 class="provider__location">ST GEORGES 
+		SA 
+		5064 
+		</h4>
+<div class="provider__description">
+<p><span>Azicare Pty Ltd can no longer operate as registered NDIS provider, including providing specialist behaviour support, specialist disability accommodation, supported independent living, platform services, plan management services, any class of support or service to a person whose NDIS plan is managed by the NDIA and implementing regulated restrictive practices.</span></p><p><span><strong>Date and time of effect: </strong>18 December 2026</span></p><p><span><strong>Further information:</strong></span></p><p><span>The revocation decision was made on the basis that a delegate of the Commissioner has formed a reasonable belief that Azicare Pty Ltd is no longer suitable to provide supports or services to people with disability, and that the key personnel of Azicare Pty Ltd are no longer suitable to be involved in the provision of supports or services for which the provider is registered to provide.</span></p>
+<p><small><strong>Registration Group</strong><br/>
+											102 assistance to access and maintain employment or higher education; 
+											106 assistance in coordinating or managing life stages, transitions and supports; 
+											107 assistance with daily personal activities; 
+											108 assistance with travel/transport arrangements; 
+											115 assistance with daily life tasks in a group or shared living arrangement; 
+											116 innovative community participation; 
+											117 development of daily living and life skills; 
+											120 household tasks; 
+											125 participation in community, social and civic activities; 
+											136 group and centre-based activities; 
+											138_supported_independent_living; 
+										</small></p>
+</div>
+</li>
+</ul>
+</article>
+</div>
+<div class="views-row">
+<article class="node node--type-er-revocation-of-registration node--view-mode-full clearfix">
+<ul id="list-provider-register-results">
+<li>
+<div class="provider__status">In force: Revocation of registration of registered NDIS provider  
+														- from  5pm 18 Dec 2026
+									</div>
+<h3 class="provider__title">EXPANDING INFLUENCES PTY LTD</h3>
+<div class="provider__abn">
+<h4 class="provider__abn--number">57633199345</h4>
+<a class="provider__abn--link" href="/about-us/compliance-and-enforcement/compliance-actions/search?prov=57633199345&amp;state=All&amp;year=All"><span class="text-label">All actions for this ABN</span></a>
+</div>
+<h4 class="provider__location">Caringbah 
+		NSW 
+		2229 
+		</h4>
+<div class="provider__description">
+<p><span>EXPANDING INFLUENCES PTY LTD can no longer operate as registered NDIS provider, including providing specialist behaviour support, specialist disability accommodation, supported independent living, platform services, plan management services, any class of support or service to a person whose NDIS plan is managed by the NDIA and implementing regulated restrictive practices.</span></p><p><span><strong>Date and time of effect: </strong>18 December 2026</span></p><p><span><strong>Further information:</strong></span></p><p><span>The revocation decision was made on the basis that a delegate of the Commissioner has formed a reasonable belief that EXPANDING INFLUENCES PTY LTD has contravened, is contravening, or is proposing to contravene the </span><em><span>National Disability Insurance Scheme Act 2013 </span></em><span>(NDIS Act) by not complying with all applicable standards and other requirements of the NDIS Practice Standards (section 73F(2)(c) of the NDIS Act). In forming this belief, the delegate had regard to outcomes of an audit undertaken of EXPANDING INFLUENCES PTY LTD.</span></p>
+<p><small><strong>Registration Group</strong><br/>
+											106 assistance in coordinating or managing life stages, transitions and supports; 
+											107 assistance with daily personal activities; 
+											108 assistance with travel/transport arrangements; 
+											115 assistance with daily life tasks in a group or shared living arrangement; 
+											117 development of daily living and life skills; 
+											120 household tasks; 
+											125 participation in community, social and civic activities; 
+											136 group and centre-based activities; 
+											138_supported_independent_living; 
+										</small></p>
+</div>
+</li>
+</ul>
+</article>
+</div>
+<div class="views-row">
+<article class="node node--type-er-banning-order node--view-mode-full clearfix">
+<ul id="list-provider-register-results">
+<li>
+<div class="provider__status">In force: Banning order
+			 
+												- from  5pm 18 Dec 2026
+									</div>
+<h3 class="provider__title">Foluso Semiu Omole</h3>
+<div class="provider__abn">
+<h4 class="provider__abn--number">81689977208</h4>
+<a class="provider__abn--link" href="/about-us/compliance-and-enforcement/compliance-actions/search?prov=81689977208&amp;state=All&amp;year=All"><span class="text-label">All actions for this ABN</span></a>
+</div>
+<h4 class="provider__location">Mawson Lakes 
+		SA 
+		5095 
+		</h4>
+<div class="provider__description">
+<p>On 9 November 2026, the delegate of the Commissioner decided to make a permanent banning order against Folusio Semiu Omole (ABN 81 689 977 208) under sections 73ZN(1)(b)(i) and 73ZN(1)(b)(iii) of the <em>National Disability Insurance Scheme Act 2013</em> (NDIS Act) as the delegate reasonably believes the person:</p><p>• is not suitable to provide, manage or be involved in supports or services for people with disability; and</p><p>• has contravened, is contravening, or is likely to contravene the NDIS Act. The banning order prohibits the person from being engaged in the following NDIS supports or services:</p><p>• The provision, to any NDIS participant, of any of the classes of support set out in rule 20(3) of NDIS (Provider Registration and Practice Standards) Rules 2018.</p><p>• Undertaking any management role, as the key personnel of an NDIS provider as defined in section 11A of the NDIS Act.</p><p>• Engaging in activities in a non-service and non-support delivery role for an NDIS provider, the extent that those activities have a direct effect on the provision of NDIS funded supports or service to people with disability in the NDIS.</p><p>• Engaging in activities that would be undertaken by a consultant for an NDIS provider, including services that involve assisting with, or advising on, applications under section 73C of the NDIS Act for registration as a registered NDIS provider.</p><p>• Engaging in activities that would be undertaken by an approved quality auditor for an NDIS provider, including services that enable or facilitate the provision of supports or services for people with disability.</p><p>• Being employed or otherwise engaged by an approved quality auditor, including as a member of the approved quality auditor's key personnel, to the extent that those activities relate to NDIS supports or services.</p><p>NDIS Participant means a participant within the meaning of section 9 of the NDIS Act;<br/>NDIS Provider means an NDIS Provider within the meaning of section 9 of the NDIS Act;<br/>Participant’s Plan means a plan within the meaning of section 9 of the NDIS Act.</p><p>The banning order takes permanent effect on 18 December 2026 at 5.00pm ACST and operates across all States and Territories of Australia.</p>
+</div>
+<div class="provider__pdf">
+</div>
+</li>
+</ul>
+</article>
+</div>
+<div class="views-row">
+<article class="node node--type-er-revocation-of-registration node--view-mode-full clearfix">
+<ul id="list-provider-register-results">
+<li>
+<div class="provider__status">In force: Revocation of registration of registered NDIS provider  
+														- from  5pm 18 Dec 2026
+									</div>
+<h3 class="provider__title">INTERNATIONAL NETWORK OF MANAGEMENT &amp; TRADE ADMINISTRATION PTY LTD</h3>
+<div class="provider__abn">
+<h4 class="provider__abn--number">15632272452</h4>
+<a class="provider__abn--link" href="/about-us/compliance-and-enforcement/compliance-actions/search?prov=15632272452&amp;state=All&amp;year=All"><span class="text-label">All actions for this ABN</span></a>
+</div>
+<h4 class="provider__location">Eastwood 
+		SA 
+		5063 
+		</h4>
+<div class="provider__description">
+<p><span>INTERNATIONAL NETWORK OF MANAGEMENT &amp; TRADE ADMINISTRATION PTY LTD can no longer operate as registered NDIS provider, including providing specialist behaviour support, specialist disability accommodation, supported independent living, platform services, plan management services, any class of support or service to a person whose NDIS plan is managed by the NDIA and implementing regulated restrictive practices.</span></p><p><span><strong>Date and time of effect: </strong>18 December 2026</span></p><p><span><strong>Further information:</strong></span></p><p><span>The revocation decision was made on the basis that a delegate of the Commissioner has formed a reasonable belief that the registration applications made by INTERNATIONAL NETWORK OF MANAGEMENT &amp; TRADE ADMINISTRATION PTY LTD contained information that was false or misleading in a material particular, that INTERNATIONAL NETWORK OF MANAGEMENT &amp; TRADE ADMINISTRATION PTY LTD is no longer suitable to provide supports or services to people with disability, and that the key personnel of INTERNATIONAL NETWORK OF MANAGEMENT &amp; TRADE ADMINISTRATION PTY LTD are no longer suitable to be involved in the provision of supports or services for which the provider is registered to provide.</span><span lang="EN-US"></span></p>
+<p><small><strong>Registration Group</strong><br/>
+											101 accommodation/tenancy assistance; 
+											104 high intensity daily personal activities; 
+											106 assistance in coordinating or managing life stages, transitions and supports; 
+											107 assistance with daily personal activities; 
+											108 assistance with travel/transport arrangements; 
+											114 community nursing care; 
+											115 assistance with daily life tasks in a group or shared living arrangement; 
+											116 innovative community participation; 
+											117 development of daily living and life skills; 
+											120 household tasks; 
+											125 participation in community, social and civic activities; 
+											127 management of funding for supports in participant plans; 
+											131 specialist disability accommodation only; 
+											132 specialised support coordination; 
+											136 group and centre-based activities; 
+											138_supported_independent_living; 
+										</small></p>
+</div>
+</li>
+</ul>
+</article>
+</div>
+<div class="views-row">
+<article class="node node--type-er-revocation-of-registration node--view-mode-full clearfix">
+<ul id="list-provider-register-results">
+<li>
+<div class="provider__status">In force: Revocation of registration of registered NDIS provider  
+														- from  5pm 18 Dec 2026
+									</div>
+<h3 class="provider__title">Rabiola Pty Ltd t/a Metrocare Services</h3>
+<div class="provider__abn">
+<h4 class="provider__abn--number">37661565466</h4>
+<a class="provider__abn--link" href="/about-us/compliance-and-enforcement/compliance-actions/search?prov=37661565466&amp;state=All&amp;year=All"><span class="text-label">All actions for this ABN</span></a>
+</div>
+<h4 class="provider__location">Prospect 
+		SA 
+		5082 
+		</h4>
+<div class="provider__description">
+<div>On 9 November 2026, the delegate of the Commissioner decided to revoke the registration of Rabiola Pty Ltd t/a Metrocare Services (ABN 37 661 565 466) as a registered NDIS provider under sections 73P(1)(d) and 73P(1)(e) of the <em>National Disability Insurance Scheme Act 2013</em> (NDIS Act), as the delegate is satisfied that the NDIS provider and its key personnel are not suitable to provide or be involved in providing supports or services to people with disability. The revocation takes effect on 18 December 2026 at 5.00pm ACST.</div>
+<p><small><strong>Registration Group</strong><br/>
+											102 assistance to access and maintain employment or higher education; 
+											104 high intensity daily personal activities; 
+											106 assistance in coordinating or managing life stages, transitions and supports; 
+											107 assistance with daily personal activities; 
+											108 assistance with travel/transport arrangements; 
+											115 assistance with daily life tasks in a group or shared living arrangement; 
+											116 innovative community participation; 
+											117 development of daily living and life skills; 
+											120 household tasks; 
+											125 participation in community, social and civic activities; 
+											133 specialised supported employment; 
+											136 group and centre-based activities; 
+											138_supported_independent_living; 
+										</small></p>
+</div>
+</li>
+</ul>
+</article>
+</div>
+<div class="views-row">
+<article class="node node--type-er-banning-order node--view-mode-full clearfix">
+<ul id="list-provider-register-results">
+<li>
+<div class="provider__status">In force: Banning order
+			 
+												- from  5pm 18 Dec 2026
+									</div>
+<h3 class="provider__title">Rabiola Pty Ltd t/a Metrocare Services</h3>
+<div class="provider__abn">
+<h4 class="provider__abn--number">37661565466</h4>
+<a class="provider__abn--link" href="/about-us/compliance-and-enforcement/compliance-actions/search?prov=37661565466&amp;state=All&amp;year=All"><span class="text-label">All actions for this ABN</span></a>
+</div>
+<h4 class="provider__location">Prospect 
+		SA 
+		5082 
+		</h4>
+<div class="provider__description">
+<p><span>On 9 November 2026, the delegate of the Commissioner decided to make a banning order against Rabiola Pty Ltd t/a Metrocare Services (ABN 37 661 565 466) under section S73ZN(1)(a) of the </span><em><span>National Disability Insurance Scheme Act 2013</span></em><span> (NDIS Act) as the delegate revoked the registration of Rabiola Pty Ltd as a registered NDIS provider. </span></p><p><span>The banning order permanently prohibits Rabiola Pty Ltd from engaging in the following NDIS activities: </span></p><p><span>1. The provision, to any NDIS participant, any of the classes of supports set out in rule 20(3) of the NDIS (Provider Registration and Practice Standards) Rules 2018. </span></p><p><span>2. Engaging in activities that would be undertaken by a consultant for an NDIS provider, including services that involve assisting with, or advising on, applications under section 73C of the NDIS Act for registration as a registered NDIS provider. </span></p><p><span>3. Engaging in activities in a non-service and non-support delivery role for an NDIS provider, the extent that those activities have a direct effect on the provision of NDIS funded supports or service to people with disability in the NDIS. </span></p><p><span>4. Providing or being involved or assisting in the provision, to any NDIS participant, of any support or supports under a participant’s plan. </span></p><p><span>NDIS Participant means a participant within the meaning of section 9 of the NDIS Act;</span><br/><span>NDIS Provider means an NDIS Provider within the meaning of section 9 of the NDIS Act;</span><br/><span>Participant’s Plan means a plan within the meaning of section 9 of the NDIS Act</span></p><p><span>This banning order takes permanent effect from 5.00pm ACST on 18 December 2026 and operates across all States and Territories of Australia.</span></p>
+</div>
+<div class="provider__pdf">
+</div>
+</li>
+</ul>
+</article>
+</div>
+<div class="views-row">
+<article class="node node--type-er-revocation-of-registration node--view-mode-full clearfix">
+<ul id="list-provider-register-results">
+<li>
+<div class="provider__status">In force: Revocation of registration of registered NDIS provider  
+														- from  5pm 18 Dec 2026
+									</div>
+<h3 class="provider__title">Rabiola Pty Ltd t/a Metrocare Services</h3>
+<div class="provider__abn">
+<h4 class="provider__abn--number">37661565466</h4>
+<a class="provider__abn--link" href="/about-us/compliance-and-enforcement/compliance-actions/search?prov=37661565466&amp;state=All&amp;year=All"><span class="text-label">All actions for this ABN</span></a>
+</div>
+<h4 class="provider__location">Prospect 
+		SA 
+		5082 
+		</h4>
+<div class="provider__description">
+<p><span>On 9 November 2026, the delegate of the Commissioner decided to revoke the registration of Rabiola Pty Ltd t/a Metrocare Services (ABN 37 661 565 466) as a registered NDIS provider under sections 73P(1)(d) and 73P(1)(e) of the </span><em><span>National Disability Insurance Scheme Act 2013 </span></em><span>(NDIS Act), as the delegate is satisfied that the NDIS provider and its key personnel are not suitable to provide or be involved in providing supports or services to people with disability. The revocation takes effect on 18 December 2026 at 5.00pm ACST.</span></p><p> </p>
+<p><small><strong>Registration Group</strong><br/>
+											102 assistance to access and maintain employment or higher education; 
+											104 high intensity daily personal activities; 
+											106 assistance in coordinating or managing life stages, transitions and supports; 
+											107 assistance with daily personal activities; 
+											108 assistance with travel/transport arrangements; 
+											115 assistance with daily life tasks in a group or shared living arrangement; 
+											116 innovative community participation; 
+											117 development of daily living and life skills; 
+											120 household tasks; 
+											125 participation in community, social and civic activities; 
+											133 specialised supported employment; 
+											136 group and centre-based activities; 
+											138_supported_independent_living; 
+										</small></p>
+</div>
+</li>
+</ul>
+</article>
+</div>
+<div class="views-row">
+<article class="node node--type-er-revocation-of-registration node--view-mode-full clearfix">
+<ul id="list-provider-register-results">
+<li>
+<div class="provider__status">In force: Revocation of registration of registered NDIS provider  
+														- from  5pm 16 Dec 2026
+									</div>
+<h3 class="provider__title">Dasco Disabilities Support Services Pty Ltd</h3>
+<div class="provider__abn">
+<h4 class="provider__abn--number">50658216169</h4>
+<a class="provider__abn--link" href="/about-us/compliance-and-enforcement/compliance-actions/search?prov=50658216169&amp;state=All&amp;year=All"><span class="text-label">All actions for this ABN</span></a>
+</div>
+<h4 class="provider__location">Ravenhall 
+		VIC 
+		3023 
+		</h4>
+<div class="provider__description">
+<p>Dasco Disabilities Support Services Pty Ltd can no longer operate as registered NDIS provider, including providing specialist behaviour support, specialist disability accommodation, supported independent living, platform services, plan management services, any class of support or service to a person whose NDIS plan is managed by the NDIA and implementing regulated restrictive practices.</p><p><strong>Date and time of effect: </strong>16 December 2026</p><p><strong>Further information:</strong></p><p><span>The revocation decision was made on the basis that a delegate of the Commissioner has formed a reasonable belief that Dasco Disabilities Support Services Pty Ltd has contravened, is contravening, or is proposing to contravene the </span><em><span>National Disability Insurance Scheme Act 2013 </span></em><span>(NDIS Act) by not complying with all applicable standards and other requirements of the NDIS Practice Standards (section 73F(2)(c) of the NDIS Act). In forming this belief, the delegate had regard to outcomes of an audit undertaken of Dasco Disabilities Support Services Pty Ltd.</span></p>
+<p><small><strong>Registration Group</strong><br/>
+											104 high intensity daily personal activities; 
+											106 assistance in coordinating or managing life stages, transitions and supports; 
+											107 assistance with daily personal activities; 
+											108 assistance with travel/transport arrangements; 
+											114 community nursing care; 
+											115 assistance with daily life tasks in a group or shared living arrangement; 
+											116 innovative community participation; 
+											118 early intervention supports for early childhood; 
+											120 household tasks; 
+											125 participation in community, social and civic activities; 
+											131 specialist disability accommodation only; 
+											138_supported_independent_living; 
+										</small></p>
+</div>
+</li>
+</ul>
+</article>
+</div>
+</div>
+<nav aria-label="pagination-heading">
+<h4 class="visually-hidden" id="pagination-heading">Pagination</h4>
+<ul class="pagination js-pager__items">
+<li class="page-item active">
+<span aria-current="page" class="page-link">1</span>
+</li>
+<li class="page-item">
+<a aria-label="Go to page 2" class="page-link" href="?prov=&amp;state=All&amp;year=All&amp;ertype=All&amp;status=All&amp;sbmt=&amp;title=&amp;abn=&amp;date_issued%5Bmin%5D=2018-01-01%2000%3A00%3A00&amp;date_issued%5Bmax%5D=2026-12-31%2023%3A59%3A59&amp;date_issued_op=between&amp;field_er_date_issued_value_op=between&amp;page=1">2</a>
+</li>
+<li class="page-item">
+<a aria-label="Go to page 3" class="page-link" href="?prov=&amp;state=All&amp;year=All&amp;ertype=All&amp;status=All&amp;sbmt=&amp;title=&amp;abn=&amp;date_issued%5Bmin%5D=2018-01-01%2000%3A00%3A00&amp;date_issued%5Bmax%5D=2026-12-31%2023%3A59%3A59&amp;date_issued_op=between&amp;field_er_date_issued_value_op=between&amp;page=2">3</a>
+</li>
+<li class="page-item">
+<a aria-label="Go to page 4" class="page-link" href="?prov=&amp;state=All&amp;year=All&amp;ertype=All&amp;status=All&amp;sbmt=&amp;title=&amp;abn=&amp;date_issued%5Bmin%5D=2018-01-01%2000%3A00%3A00&amp;date_issued%5Bmax%5D=2026-12-31%2023%3A59%3A59&amp;date_issued_op=between&amp;field_er_date_issued_value_op=between&amp;page=3">4</a>
+</li>
+<li class="page-item">
+<a aria-label="Go to page 5" class="page-link" href="?prov=&amp;state=All&amp;year=All&amp;ertype=All&amp;status=All&amp;sbmt=&amp;title=&amp;abn=&amp;date_issued%5Bmin%5D=2018-01-01%2000%3A00%3A00&amp;date_issued%5Bmax%5D=2026-12-31%2023%3A59%3A59&amp;date_issued_op=between&amp;field_er_date_issued_value_op=between&amp;page=4">5</a>
+</li>
+<li class="page-item">
+<a aria-label="Go to page 6" class="page-link" href="?prov=&amp;state=All&amp;year=All&amp;ertype=All&amp;status=All&amp;sbmt=&amp;title=&amp;abn=&amp;date_issued%5Bmin%5D=2018-01-01%2000%3A00%3A00&amp;date_issued%5Bmax%5D=2026-12-31%2023%3A59%3A59&amp;date_issued_op=between&amp;field_er_date_issued_value_op=between&amp;page=5">6</a>
+</li>
+<li class="page-item">
+<a aria-label="Go to page 7" class="page-link" href="?prov=&amp;state=All&amp;year=All&amp;ertype=All&amp;status=All&amp;sbmt=&amp;title=&amp;abn=&amp;date_issued%5Bmin%5D=2018-01-01%2000%3A00%3A00&amp;date_issued%5Bmax%5D=2026-12-31%2023%3A59%3A59&amp;date_issued_op=between&amp;field_er_date_issued_value_op=between&amp;page=6">7</a>
+</li>
+<li class="page-item">
+<a aria-label="Go to page 8" class="page-link" href="?prov=&amp;state=All&amp;year=All&amp;ertype=All&amp;status=All&amp;sbmt=&amp;title=&amp;abn=&amp;date_issued%5Bmin%5D=2018-01-01%2000%3A00%3A00&amp;date_issued%5Bmax%5D=2026-12-31%2023%3A59%3A59&amp;date_issued_op=between&amp;field_er_date_issued_value_op=between&amp;page=7">8</a>
+</li>
+<li class="page-item">
+<a aria-label="Go to page 9" class="page-link" href="?prov=&amp;state=All&amp;year=All&amp;ertype=All&amp;status=All&amp;sbmt=&amp;title=&amp;abn=&amp;date_issued%5Bmin%5D=2018-01-01%2000%3A00%3A00&amp;date_issued%5Bmax%5D=2026-12-31%2023%3A59%3A59&amp;date_issued_op=between&amp;field_er_date_issued_value_op=between&amp;page=8">9</a>
+</li>
+<li class="page-item" role="presentation"><span class="page-link">…</span></li>
+<li class="page-item">
+<a aria-label="Go to next page" class="page-link" href="?prov=&amp;state=All&amp;year=All&amp;ertype=All&amp;status=All&amp;sbmt=&amp;title=&amp;abn=&amp;date_issued%5Bmin%5D=2018-01-01%2000%3A00%3A00&amp;date_issued%5Bmax%5D=2026-12-31%2023%3A59%3A59&amp;date_issued_op=between&amp;field_er_date_issued_value_op=between&amp;page=1" rel="next" title="Go to next page">
+<span aria-hidden="true">Next ›</span>
+<span class="visually-hidden">Next page</span>
+</a>
+</li>
+<li class="page-item">
+<a aria-label="Go to last page" class="page-link" href="?prov=&amp;state=All&amp;year=All&amp;ertype=All&amp;status=All&amp;sbmt=&amp;title=&amp;abn=&amp;date_issued%5Bmin%5D=2018-01-01%2000%3A00%3A00&amp;date_issued%5Bmax%5D=2026-12-31%2023%3A59%3A59&amp;date_issued_op=between&amp;field_er_date_issued_value_op=between&amp;page=552" title="Go to last page">
+<span aria-hidden="true">Last »</span>
+<span class="visually-hidden">Last page</span>
+</a>
+</li>
+</ul>
+</nav>
+</div>
+</main>
+</body>
+</html>

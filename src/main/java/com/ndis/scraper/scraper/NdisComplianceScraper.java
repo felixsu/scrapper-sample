@@ -27,12 +27,12 @@ import java.util.Set;
  * for {@code .view-content}, validates against unexpected DOM changes, and traverses pagination
  * until no next page remains.</p>
  */
-public class NdisComplianceScraper implements AutoCloseable {
+public class NdisComplianceScraper implements ActionSource {
 
     private static final Logger log = LoggerFactory.getLogger(NdisComplianceScraper.class);
 
     public static final String VIEW_CONTENT_SELECTOR = ".view-content";
-    public static final String VIEW_ROW_SELECTOR = ".view-row";
+    public static final String VIEW_ROW_SELECTOR = ".views-row";
     public static final String VIEW_EMPTY_SELECTOR = ".view-empty";
     public static final String NEXT_PAGE_SELECTOR =
             "nav.pager li.pager__item--next a, ul.pager__items li.pager__item--next a, "
@@ -84,11 +84,13 @@ public class NdisComplianceScraper implements AutoCloseable {
                 throw new DomStructureChangedException(
                         currentUrl,
                         VIEW_CONTENT_SELECTOR + " " + VIEW_ROW_SELECTOR,
-                        "Container '.view-content' was present, but contained zero '.view-row' elements",
+                        "Container '.view-content' was present, but contained zero '"
+                                + VIEW_ROW_SELECTOR + "' elements",
                         viewContent.getText());
             }
 
-            log.info("Task '{}' page {}: found {} '.view-row' item(s)", task.taskId(), pageNumber, rows.size());
+            log.info("Task '{}' page {}: found {} '{}' item(s)",
+                    task.taskId(), pageNumber, rows.size(), VIEW_ROW_SELECTOR);
 
             for (int i = 0; i < rows.size(); i++) {
                 WebElement row = rows.get(i);
