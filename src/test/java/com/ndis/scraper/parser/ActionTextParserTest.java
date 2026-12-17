@@ -190,4 +190,25 @@ class ActionTextParserTest {
                 () -> ActionTextParser.parseAbn("ABN: 12345 All actions for this ABN", TEST_URL, ".view-row .abn")
         );
     }
+
+    @Test
+    @DisplayName("Optional ABN parser accepts missing ABN for individual workers and strips stray backticks")
+    void optionalAbnAllowsMissingAndNormalizesBacktick() {
+        assertEquals("", ActionTextParser.parseAbnOptional(null, TEST_URL, ".provider__abn--number"));
+        assertEquals("", ActionTextParser.parseAbnOptional("   ", TEST_URL, ".provider__abn--number"));
+        assertEquals("73671742457",
+                ActionTextParser.parseAbnOptional("73671742457`", TEST_URL, ".provider__abn--number"));
+    }
+
+    @Test
+    @DisplayName("Optional ABN parser rejects completely non-numeric DOM drift with DomStructureChangedException")
+    void optionalAbnRejectsNonNumericDomDrift() {
+        DomStructureChangedException ex = assertThrows(
+                DomStructureChangedException.class,
+                () -> ActionTextParser.parseAbnOptional(
+                        "Click here for details", TEST_URL, ".provider__abn--number")
+        );
+        assertEquals(TEST_URL, ex.getUrl());
+        assertEquals(".provider__abn--number", ex.getSelector());
+    }
 }

@@ -31,6 +31,7 @@ public final class ActionTextParser {
     private static final Pattern ABN_LABEL_PREFIX = Pattern.compile(
             "(?i)^\\s*ABN\\s*:?\\s*");
     private static final Pattern ABN_ELEVEN_DIGITS = Pattern.compile("^\\d{11}$");
+    private static final Pattern CONTAINS_DIGIT = Pattern.compile(".*\\d.*");
 
     private static final Pattern LOCATION_LABEL_PREFIX = Pattern.compile(
             "(?i)^\\s*(?:Location|Address|Head\\s+office)\\s*:?\\s*");
@@ -72,7 +73,7 @@ public final class ActionTextParser {
         String name = parseName(raw.rawName(), url, rowSelector + " [name]");
         ParsedStatusHeader header = parseStatusHeader(
                 raw.rawStatusHeader(), url, rowSelector + " [status/type/dates]");
-        String abn = parseAbnLenient(raw.rawAbn());
+        String abn = parseAbnOptional(raw.rawAbn(), url, rowSelector + " [abn]");
         ParsedLocation location = parseLocation(raw.rawLocation(), url, rowSelector + " [location]");
         String description = parseDescription(raw.rawDescription(), url, rowSelector + " [description]");
 
@@ -249,28 +250,54 @@ public final class ActionTextParser {
     }
 
     /**
-     * Lenient ABN normalisation used by the row pipeline.
+     * Parses an optional ABN for the row pipeline.
      *
-     * <p>Enforcement actions against individual workers legitimately carry no ABN, and the
-     * register itself contains a handful of malformed values. Neither should abort a
-     * multi-hundred-page run, so a missing ABN becomes {@code ""} and an unparseable one is
-     * preserved verbatim and logged. Use {@link #parseAbn(String, String, String)} when a
-     * strict 11-digit ABN is a hard requirement.</p>
+     * <p>Enforcement actions against individual workers legitimately carry no ABN (returning {@code ""}),
+     * and the register occasionally contains minor digit typos (logged and preserved). However, if
+     * non-blank text contains no digits at all after stripping UI link labels, that indicates DOM/selector
+     * drift and throws {@link DomStructureChangedException}.</p>
+     */
+    public static String parseAbnOptional(String rawAbn, String url, String selector) {
+        if (rawAbn == null || rawAbn.isBlank()) {
+            return "";
+        }
+        String compact = normalizeAbnText(rawAbn);
+        if (ABN_ELEVEN_DIGITS.matcher(compact).matches()) {
+            return compact;
+        }
+        if (compact.isEmpty() || !CONTAINS_DIGIT.matcher(compact).matches()) {
+            throw new DomStructureChangedException(
+                    url, selector,
+                    "ABN element contained non-numeric text after stripping UI labels (got '" + compact + "')",
+                    rawAbn);
+        }
+        log.warn("ABN is not 11 digits after normalisation; preserving value '{}'.", compact);
+        return compact;
+    }
+
+    /**
+     * Lenient ABN normalisation without strict DOM-drift checks.
+     *
+     * @see #parseAbnOptional(String, String, String)
+     * @see #parseAbn(String, String, String)
      */
     public static String parseAbnLenient(String rawAbn) {
         if (rawAbn == null || rawAbn.isBlank()) {
             return "";
         }
-        String cleaned = ABN_LINK_TEXT.matcher(rawAbn).replaceAll(" ");
-        cleaned = ABN_LABEL_PREFIX.matcher(cleaned).replaceFirst("");
-        cleaned = cleaned.replaceAll("[`()\\[\\]|•·-]+", " ").trim();
-        String compact = cleaned.replaceAll("\\s+", "");
-
+        String compact = normalizeAbnText(rawAbn);
         if (ABN_ELEVEN_DIGITS.matcher(compact).matches()) {
             return compact;
         }
         log.warn("ABN is not 11 digits after normalisation; preserving value '{}'.", compact);
         return compact;
+    }
+
+    private static String normalizeAbnText(String rawAbn) {
+        String cleaned = ABN_LINK_TEXT.matcher(rawAbn).replaceAll(" ");
+        cleaned = ABN_LABEL_PREFIX.matcher(cleaned).replaceFirst("");
+        cleaned = cleaned.replaceAll("[`()\\[\\]|•·-]+", " ").trim();
+        return cleaned.replaceAll("\\s+", "");
     }
 
     /**

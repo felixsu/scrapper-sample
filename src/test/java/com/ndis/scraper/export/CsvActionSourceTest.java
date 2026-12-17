@@ -121,6 +121,20 @@ class CsvActionSourceTest {
     }
 
     @Test
+    @DisplayName("Short numeric provider names use NAME_LOOKUP instead of exact ABN matching")
+    void shortNumericProviderNameMatchesByName() {
+        String csv = "Type,\"Date effective from\",\"Date no longer in force\",Name,ABN,City,State,Postcode\n"
+                + "\"ER - Banning order\",\"15/12/2026 5pm\",,\"360 Care Support Pty Ltd\",84650241839,Armadale,WA,6112\n";
+        CsvActionSource customSource = new CsvActionSource(
+                () -> csv.getBytes(java.nio.charset.StandardCharsets.UTF_8),
+                new NdisCsvParser(FIXED_CLOCK));
+
+        List<ComplianceAction> actions = customSource.scrape(ScrapeTask.byName("360"));
+        assertEquals(1, actions.size());
+        assertEquals("360 Care Support Pty Ltd", actions.get(0).name());
+    }
+
+    @Test
     @DisplayName("A filter combination with no matches yields an empty list, not an error")
     void emptyResultIsNotAnError() {
         List<ComplianceAction> actions = source.scrape(new ScrapeTask(

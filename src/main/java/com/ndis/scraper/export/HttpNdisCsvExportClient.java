@@ -37,6 +37,11 @@ public class HttpNdisCsvExportClient implements NdisCsvExportClient {
     }
 
     @Override
+    public String sourceUrl() {
+        return uri.toString();
+    }
+
+    @Override
     public byte[] download() throws IOException, InterruptedException {
         log.info("Downloading NDIS bulk export from {}", uri);
 

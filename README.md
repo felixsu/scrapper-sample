@@ -10,7 +10,7 @@ A Java 17 (Maven) IntelliJ IDEA project implementing a Selenium WebDriver + Chro
   3. **Lookup by Name** (`prov: "Care"` or full provider/person name)
 - **Zero-Setup ChromeDriver**: Uses Selenium 4's built-in **Selenium Manager** to automatically download and manage the matching ChromeDriver binary.
 - **Task Queue Processing Loop**: Reads JSON task payloads (`prov`, `state`, `year`, `ertype`, `status`) from a pluggable `TaskQueue` (`JsonFileTaskQueue` included with `sample-tasks.json`, or single ad-hoc CLI tasks).
-- **Strict DOM / Format Change Detection**: Explicitly waits for `.view-content`, iterates `.view-row`, distinguishes genuine Drupal empty-result pages (`.view-empty`) from broken layouts, and throws a descriptive `DomStructureChangedException` (with failing URL and CSS selector) rather than emitting partial or corrupt JSON.
+- **Strict DOM / Format Change Detection**: Explicitly waits for `.view-content`, iterates `.views-row`, distinguishes genuine Drupal empty-result pages (`.view-empty`) from broken layouts, and throws a descriptive `DomStructureChangedException` (with failing URL and CSS selector) rather than emitting partial or corrupt JSON.
 - **Flexible Output Delivery**:
   - **HTTP POST mode**: POSTs the serialized JSON array via `java.net.http.HttpClient` when `OUTPUT_ENDPOINT_URL` (or `--endpoint`) is configured.
   - **Dry-run / Local mode**: Writes pretty-printed JSON to `output/<task>.json` (and optionally stdout with `--print-stdout`) when no endpoint URL is set.

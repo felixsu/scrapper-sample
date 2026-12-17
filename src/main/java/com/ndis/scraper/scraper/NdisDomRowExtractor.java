@@ -11,7 +11,7 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 /**
- * Extracts raw text fields from a single NDIS Commission {@code .view-row} element.
+ * Extracts raw text fields from a single NDIS Commission {@code .views-row} element.
  *
  * <p>Uses explicit CSS selectors tailored to the NDIS Commission Drupal Views listing
  * and fails strictly with {@link DomStructureChangedException} whenever an expected
@@ -97,10 +97,17 @@ public class NdisDomRowExtractor {
         if (rawStatusHeader == null) {
             rawStatusHeader = extractLine(fullRowText, STATUS_LINE_PATTERN);
         }
-        if (rawAbn == null && !rowElement.findElements(By.cssSelector(ABN_BLOCK_SELECTOR)).isEmpty()) {
+        boolean hasAbnBlock = !rowElement.findElements(By.cssSelector(ABN_BLOCK_SELECTOR)).isEmpty();
+        if (rawAbn == null && hasAbnBlock) {
             // Only fall back to free-text matching when the row renders an ABN block at all;
             // rows for individual workers carry no ABN and must not pick up stray digits.
             rawAbn = extractLine(fullRowText, ABN_LINE_PATTERN);
+            if (rawAbn == null) {
+                throw new DomStructureChangedException(
+                        url, rowSelector + " -> " + ABN_SELECTORS,
+                        "ABN container '" + ABN_BLOCK_SELECTOR + "' was rendered, but ABN text could not be extracted",
+                        fullRowText);
+            }
         }
         if (rawLocation == null) {
             rawLocation = extractLine(fullRowText, LOCATION_LINE_PATTERN);

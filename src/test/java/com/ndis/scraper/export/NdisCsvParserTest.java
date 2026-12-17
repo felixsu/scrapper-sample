@@ -156,12 +156,45 @@ class NdisCsvParserTest {
     }
 
     @Test
-    @DisplayName("Fails loudly when the export's column layout changes")
+    @DisplayName("Fails loudly with all missing required columns and custom source URL when layout changes")
     void failsOnMissingRequiredColumn() {
         byte[] csv = "Type,Name\nER - Banning order,Example Pty Ltd\n".getBytes(StandardCharsets.UTF_8);
+        String customUrl = "https://example.test/custom-export.csv";
         DomStructureChangedException ex = assertThrows(
-                DomStructureChangedException.class, () -> new NdisCsvParser().parse(csv));
+                DomStructureChangedException.class, () -> new NdisCsvParser().parse(csv, customUrl));
+        assertEquals(customUrl, ex.getUrl());
         assertTrue(ex.getMessage().contains("Date effective from"), ex.getMessage());
+        assertTrue(ex.getMessage().contains("State"), ex.getMessage());
+        assertTrue(ex.getMessage().contains("Postcode"), ex.getMessage());
+    }
+
+    @Test
+    @DisplayName("Parses cleanly when only the 8 required columns are present (optional description columns absent)")
+    void parsesWithoutOptionalColumns() {
+        String csv = "Type,\"Date effective from\",\"Date no longer in force\",Name,ABN,City,State,Postcode\n"
+                + "\"ER - Banning order\",\"15/12/2026 5pm\",,\"Minimal Provider Pty Ltd\",84650241839,Armadale,WA,6112\n";
+        NdisCsvParser.ParseResult parsed =
+                new NdisCsvParser(FIXED_CLOCK).parse(csv.getBytes(StandardCharsets.UTF_8));
+
+        assertEquals(1, parsed.rows().size());
+        ComplianceAction action = parsed.rows().get(0).action();
+        assertEquals("Minimal Provider Pty Ltd", action.name());
+        assertEquals("84650241839", action.abn());
+        assertEquals("", action.description());
+    }
+
+    @Test
+    @DisplayName("Handles impossible calendar dates and out-of-range 12-hour times without throwing")
+    void handlesInvalidCalendarDatesGracefully() {
+        String csv = "Type,\"Date effective from\",\"Date no longer in force\",Name,ABN,City,State,Postcode\n"
+                + "\"ER - Banning order\",\"15/12/2026 5pm\",\"31/02/2026 5pm\",\"Bad Date Provider\",84650241839,Armadale,WA,6112\n"
+                + "\"ER - Banning order\",\"15/12/2026 5pm\",\"10/12/2026 13pm\",\"Bad Hour Provider\",84650241839,Armadale,WA,6112\n";
+        NdisCsvParser.ParseResult parsed =
+                new NdisCsvParser(FIXED_CLOCK).parse(csv.getBytes(StandardCharsets.UTF_8));
+
+        assertEquals(2, parsed.rows().size());
+        assertEquals(ActionStatus.IN_FORCE, parsed.rows().get(0).action().status());
+        assertEquals(ActionStatus.IN_FORCE, parsed.rows().get(1).action().status());
     }
 
     @Test

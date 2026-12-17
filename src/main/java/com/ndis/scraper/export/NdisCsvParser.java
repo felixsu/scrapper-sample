@@ -16,6 +16,7 @@ import java.io.IOException;
 import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
 import java.time.Clock;
+import java.time.DateTimeException;
 import java.time.ZoneId;
 import java.time.ZonedDateTime;
 import java.util.ArrayList;
@@ -50,7 +51,7 @@ public class NdisCsvParser {
     static final String COL_REGISTRATION_GROUPS = "Registration Groups";
     static final String COL_RELEVANT_INFORMATION = "Relevant information";
 
-    private static final Set<String> REQUIRED_COLUMNS = Set.of(
+    private static final List<String> REQUIRED_COLUMNS = List.of(
             COL_TYPE, COL_FROM, COL_TO, COL_NAME, COL_ABN, COL_CITY, COL_STATE, COL_POSTCODE);
 
     private static final Pattern TYPE_PREFIX = Pattern.compile("(?i)^\\s*ER\\s*-\\s*");
@@ -86,6 +87,13 @@ public class NdisCsvParser {
     }
 
     public ParseResult parse(byte[] payload) {
+        return parse(payload, HttpNdisCsvExportClient.DEFAULT_EXPORT_URL);
+    }
+
+    public ParseResult parse(byte[] payload, String sourceUrl) {
+        String effectiveUrl = (sourceUrl == null || sourceUrl.isBlank())
+                ? HttpNdisCsvExportClient.DEFAULT_EXPORT_URL
+                : sourceUrl;
         List<ParsedRow> rows = new ArrayList<>();
         List<String> skipped = new ArrayList<>();
 
@@ -100,15 +108,16 @@ public class NdisCsvParser {
                 new InputStreamReader(new ByteArrayInputStream(payload), StandardCharsets.UTF_8), format)) {
 
             Set<String> headers = csv.getHeaderMap().keySet();
-            for (String required : REQUIRED_COLUMNS) {
-                if (!headers.contains(required)) {
-                    throw new DomStructureChangedException(
-                            HttpNdisCsvExportClient.DEFAULT_EXPORT_URL,
-                            "CSV header",
-                            "Bulk export is missing the required column '" + required
-                                    + "' (found: " + headers + ")",
-                            String.join(",", headers));
-                }
+            List<String> missingColumns = REQUIRED_COLUMNS.stream()
+                    .filter(required -> !headers.contains(required))
+                    .toList();
+            if (!missingColumns.isEmpty()) {
+                throw new DomStructureChangedException(
+                        effectiveUrl,
+                        "CSV header",
+                        "Bulk export is missing required column(s) " + missingColumns
+                                + " (found: " + headers + ")",
+                        String.join(",", headers));
             }
 
             for (CSVRecord record : csv) {
@@ -268,6 +277,9 @@ public class NdisCsvParser {
             }
             hour = Integer.parseInt(timeMatcher.group(1));
             minute = timeMatcher.group(2) == null ? 0 : Integer.parseInt(timeMatcher.group(2));
+            if (hour < 1 || hour > 12 || minute > 59) {
+                return null;
+            }
             String meridiem = timeMatcher.group(3).toLowerCase(Locale.ROOT);
             if ("pm".equals(meridiem) && hour != 12) {
                 hour += 12;
@@ -275,10 +287,11 @@ public class NdisCsvParser {
                 hour = 0;
             }
         }
-        if (hour > 23 || minute > 59) {
+        try {
+            return ZonedDateTime.of(year, month, day, hour, minute, 0, 0, REGISTER_ZONE);
+        } catch (DateTimeException ex) {
             return null;
         }
-        return ZonedDateTime.of(year, month, day, hour, minute, 0, 0, REGISTER_ZONE);
     }
 
     private static String buildDescription(CSVRecord record) {
@@ -303,6 +316,9 @@ public class NdisCsvParser {
     }
 
     private static String value(CSVRecord record, String column) {
+        if (!record.isMapped(column)) {
+            return "";
+        }
         String raw = record.get(column);
         return raw == null ? "" : raw.trim();
     }

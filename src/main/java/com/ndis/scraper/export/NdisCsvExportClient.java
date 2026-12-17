@@ -14,4 +14,11 @@ public interface NdisCsvExportClient {
      * @throws InterruptedException if the download is interrupted
      */
     byte[] download() throws IOException, InterruptedException;
+
+    /**
+     * The URL or source identifier of this export, used for diagnostic error reporting.
+     */
+    default String sourceUrl() {
+        return HttpNdisCsvExportClient.DEFAULT_EXPORT_URL;
+    }
 }

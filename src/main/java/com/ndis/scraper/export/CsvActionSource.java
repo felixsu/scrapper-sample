@@ -5,6 +5,7 @@ import com.ndis.scraper.model.ActionType;
 import com.ndis.scraper.model.ComplianceAction;
 import com.ndis.scraper.model.ScrapeTask;
 import com.ndis.scraper.model.StateFilter;
+import com.ndis.scraper.model.TaskMode;
 import com.ndis.scraper.scraper.ActionSource;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -13,7 +14,6 @@ import java.io.IOException;
 import java.util.List;
 import java.util.Locale;
 import java.util.Optional;
-import java.util.regex.Pattern;
 
 /**
  * {@link ActionSource} backed by the NDIS Commission bulk CSV export instead of the
@@ -25,8 +25,6 @@ import java.util.regex.Pattern;
 public class CsvActionSource implements ActionSource {
 
     private static final Logger log = LoggerFactory.getLogger(CsvActionSource.class);
-
-    private static final Pattern DIGITS_ONLY = Pattern.compile("^\\d+$");
 
     private final NdisCsvExportClient client;
     private final NdisCsvParser parser;
@@ -71,7 +69,7 @@ public class CsvActionSource implements ActionSource {
                     Thread.currentThread().interrupt();
                     throw new IllegalStateException("Interrupted while downloading the NDIS bulk export", ex);
                 }
-                cache = parser.parse(payload).rows();
+                cache = parser.parse(payload, client.sourceUrl()).rows();
             }
             return cache;
         }
@@ -80,7 +78,7 @@ public class CsvActionSource implements ActionSource {
     private static boolean matches(NdisCsvParser.ParsedRow row, ScrapeTask task) {
         ComplianceAction action = row.action();
 
-        if (!matchesProvider(action, task.prov())) {
+        if (!matchesProvider(action, task)) {
             return false;
         }
         if (task.state() != StateFilter.ALL
@@ -100,12 +98,13 @@ public class CsvActionSource implements ActionSource {
         return status.isEmpty() || action.status() == status.get();
     }
 
-    private static boolean matchesProvider(ComplianceAction action, String prov) {
+    private static boolean matchesProvider(ComplianceAction action, ScrapeTask task) {
+        String prov = task.prov();
         if (prov == null || prov.isBlank()) {
             return true;
         }
-        String compact = prov.trim().replaceAll("[\\s-]+", "");
-        if (DIGITS_ONLY.matcher(compact).matches()) {
+        if (task.getMode() == TaskMode.ABN_LOOKUP) {
+            String compact = prov.trim().replaceAll("[\\s-]+", "");
             return compact.equals(action.abn());
         }
         return action.name().toLowerCase(Locale.ROOT).contains(prov.trim().toLowerCase(Locale.ROOT));
